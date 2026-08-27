@@ -17,6 +17,7 @@
 ;    Contact: https://github.com/c64pectre/pedscii/ create an issue
 
 .proc ENTRYPOINT
-    jsr main
-    rts
+    tsx
+    stx ENTRYPOINT_S
+    jmp main
 .endproc

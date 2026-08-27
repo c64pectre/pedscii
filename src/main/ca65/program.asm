@@ -32,7 +32,11 @@
 .include "structured-programming.inc"
 
 .import __OS_TAPE_BUFFER_START__
+
+;;; summary: Edit buffers start the page after this program, see ld65.cfg:MEMORY:PROGRAM_MEN
 .import __PROGRAM_MEM_LAST__
+
+.include "global.import.a65"
 
 .include "program.inc"
 
@@ -176,7 +180,7 @@
 .exportzp ZP_9E := $9E  ; ZPKERNAL_PTR1_T1      ; Datasette, RS232              USED
 .exportzp ZP_9F := $9F  ; ZPKERNAL_PTR2_T2_TMPC ; Datasette                     USED
 
-.exportzp ZP_A6 := $A6  ; ZPKERNAL_BUFPT        ; Datasette                     USED
+.exportzp ZP_A6 := $A6  ; ZPKERNAL_BUFPT        ; Datasette
 .exportzp ZP_A7 := $A7  ; ZPKERNAL_INBIT_SHCNL  ; RS232                         USED
 .exportzp ZP_A8 := $A8  ; ZPKERNAL_BITCI_RER    ; RS232                         USED
 .exportzp ZP_A9 := $A9  ; ZPKERNAL_REZ_RINONE   ; RS232                         USED
@@ -211,6 +215,16 @@
 ;
 
 ; KVAR_COLOR      := $0286 ; Current color, cursor color. Values: $00-$0F, 0-15.
+
+; We can use these as well:
+; BVECTORS_SAREG     := $030C                               ; USED 
+; BVECTORS_SXREG     := $030D
+; BVECTORS_SYREG     := $030E
+; BVECTORS_SPREG     := $030F
+; BVECTORS_USRPOK    := $0310
+; BVECTORS_USRPOK_0  := BVECTORS_USRPOK + 0
+; BVECTORS_USRPOK_1  := BVECTORS_USRPOK + 1
+; BVECTORS_USRPOK_2  := BVECTORS_USRPOK + 2
 
 ;
 ; Zero page variables
@@ -269,7 +283,8 @@
 .exportzp T5E := ZP_5E                  ; [T5E+T5F],y
 .exportzp T5F := ZP_5F
 
-.exportzp Z92 := ZP_92
+.exportzp Z92 := ZP_92                                      ; Current line index (i.e. column - 1) (0..MAX_LINE_LENGTH - 1)
+.export CURRENT_LINE_INDEX = ZP_92
 
 .exportzp Z96 := ZP_96                  ;[Z96+Z97],y
 .exportzp Z97 := ZP_97
@@ -280,11 +295,6 @@
 
 .exportzp Z9E := ZP_9E                  ; [Z9E+Z9F],y
 .exportzp Z9F := ZP_9F
-
-;;; summary: Used in exception handling: set `V` without changing any register
-;;; notes:
-;;;   Set `V`: `bit ZP_BIT_V`
-.export ZP_BIT_V := ZP_A6               ; Init $40 = CPU_P_V
 
 ;;; summary: Code of current (V=1) or last exception, if any.
 .exportzp ZP_EXCEPTION_CODE := ZP_A7    ; Init 0 = EXCEPTION_NONE

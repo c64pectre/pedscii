@@ -20,13 +20,11 @@
 ; Resource strings
 ;
 
-
-;;; summary: Disk directory (length is 1). No nul terminator.
-RESOURCE_STRING_DIR_NAME:
-    .byte "$"
-
 RESOURCE_STRING_EMPTY:
     .asciiz ""
+
+RESOURCE_STRING_DIR_NAME:
+    .asciiz "$"
 
 RESOURCE_STRING_BOTTOM:
     .asciiz "[bottom]"
@@ -37,33 +35,52 @@ RESOURCE_STRING_LIST_HEADER:
 RESOURCE_STRING_LIST_FOOTER:
     .byte PETSCII_RETURN, PETSCII_RETURN, "blocks free: ", PETSCII_NUL
 
-RESOURCE_STRING_EXCEPTION_NONE:
-RESOURCE_STRING_HIT_RETURN_TO_CONTINUE:
-    .asciiz "hit return to continue"
-
 RESOURCE_STRING_COMMAND_PROMPT:
     .asciiz "cmd: "
 
+; Resource strings - Exceptions
+
+RESOURCE_STRING_HIT_RETURN_TO_CONTINUE:
+RESOURCE_STRING_EXCEPTION_NONE:
+    .asciiz "hit return to continue"
 RESOURCE_STRING_EXCEPTION_OUT_OF_MEMORY:
     .asciiz "out of memory"
-
 RESOURCE_STRING_EXCEPTION_NOT_ENOUGH_MEMORY:
     .asciiz "not enough memory"
-
-RESOURCE_STRING_EXCEPTION_INVALID_COMMAND:
-    .asciiz "invalid command"
-
-RESOURCE_STRING_EXCEPTION_DRIVE_NOT_PRESENT:
-    .asciiz "drive not present"
-
-RESOURCE_STRING_EXCEPTION_NO_MORE_FREE_FILES:
-    .asciiz "no more free files"
-
 RESOURCE_STRING_EXCEPTION_SEARCH_STRING_NOT_FOUND:
     .asciiz "search string not found"
-
+RESOURCE_STRING_EXCEPTION_COMMAND_NOT_FOUND:
+    .asciiz "invalid command"
 RESOURCE_STRING_EXCEPTION_NO_SUCH_ELEMENT:
     .asciiz "no such element"
+RESOURCE_STRING_EXCEPTION_NO_MORE_FREE_BUFFERS:
+    .asciiz "no more free buffers"
+RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_TOO_MANY_FILES:
+    .asciiz "too many files open"
+RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_FILE_OPEN:
+    .asciiz "file already open"
+RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_FILE_NOT_OPEN:
+    .asciiz "file not open"
+RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_FILE_NOT_FOUND:
+    .asciiz "file not found"
+RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_DEVICE_NOT_PRESENT:
+    .asciiz "device not present"
+RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_NOT_INPUT_FILE:
+    .asciiz "not an input file"
+RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_NOT_OUTPUT_FILE:
+    .asciiz "not an output file"
+RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_MISSING_FILE_NAME:
+    .asciiz "missing file name"
+RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_BAD_DEVICE_NUMBER:
+    .asciiz "bad device number"
+RESOURCE_STRING_EXCEPTION_UNKNOWN_KERNAL_ERROR:
+    .asciiz "unknwon kernal error"
+RESOURCE_STRING_EXCEPTION_IO_READ_ERROR:
+    .asciiz "read error"
+RESOURCE_STRING_EXCEPTION_IO_WRITE_ERROR:
+    .asciiz "write error"
+
+; Commands
 
 RESOURCE_STRING_COMMAND_NAME_GET  : .asciiz "get"
 RESOURCE_STRING_COMMAND_NAME_PUT  : .asciiz "put"
@@ -73,7 +90,7 @@ RESOURCE_STRING_COMMAND_NAME_LIST : .asciiz "list"
 RESOURCE_STRING_COMMAND_NAME_QUIT : .asciiz "quit"
 RESOURCE_STRING_COMMAND_NAME_DIR  : .asciiz "dir"
 RESOURCE_STRING_COMMAND_NAME_DISK : .asciiz "disk"
-; TODO: "exit"
+RESOURCE_STRING_COMMAND_NAME_EXIT : .asciiz "exit"
 
 ;
 ; Tables power of 10
@@ -126,30 +143,30 @@ MAP_KEYBOARD_CHAR_TO_COMMAND_NUMBER_KEYS_SIZE = MAP_KEYBOARD_CHAR_TO_COMMAND_NUM
 
 MAP_KEYBOARD_CHAR_TO_COMMAND_NUMBER_VALUES:
     MAP_KEYBOARD_CHAR_TO_COMMAND_NUMBER_VALUES_FIRST:
-    .byte CMD_NUMBER_CURSOR_RIGHT  ; [ 0]
-    .byte CMD_NUMBER_CURSOR_LEFT   ; [ 1]
-    .byte CMD_NUMBER_CURSOR_DOWN   ; [ 2]
-    .byte CMD_NUMBER_CURSOR_UP     ; [ 3]
-    .byte CMD_NUMBER_DELETE        ; [ 4]
-    .byte CMD_NUMBER_INSERT        ; [ 5]
-    .byte CMD_NUMBER_SPLIT_LINE    ; [ 6]
-    .byte CMD_NUMBER_ADD_LINE      ; [ 7]
-    .byte CMD_NUMBER_GO_END_LINE   ; [ 8]
-    .byte CMD_NUMBER_GO_BEGIN_LINE ; [ 9]
-    .byte CMD_NUMBER_PAGE_DOWN     ; [10]
-    .byte CMD_NUMBER_PAGE_UP       ; [11]
-    .byte CMD_NUMBER_COMMAND_MODE  ; [12]
-    .byte CMD_NUMBER_SELECT_MODE   ; [13]
-    .byte CMD_NUMBER_COPY          ; [14]
-    .byte CMD_NUMBER_PASTE         ; [15]
-    .byte CMD_NUMBER_CUT           ; [16]
-    .byte CMD_NUMBER_SELECT_ALL    ; [17]
-    .byte CMD_NUMBER_GO_TOP        ; [18]
-    .byte CMD_NUMBER_GO_BOTTOM     ; [19]
-    .byte CMD_NUMBER_SEARCH_DOWN   ; [20]
-    .byte CMD_NUMBER_SEARCH_UP     ; [21]
-    .byte CMD_NUMBER_F7            ; [22]
-    .byte CMD_NUMBER_F8            ; [23]
+    .byte CMD_NUMBER_CURSOR_RIGHT              ; [ 0]
+    .byte CMD_NUMBER_CURSOR_LEFT               ; [ 1]
+    .byte CMD_NUMBER_CURSOR_DOWN               ; [ 2]
+    .byte CMD_NUMBER_CURSOR_UP                 ; [ 3]
+    .byte CMD_NUMBER_DELETE                    ; [ 4]
+    .byte CMD_NUMBER_INSERT                    ; [ 5]
+    .byte CMD_NUMBER_SPLIT_LINE                ; [ 6]
+    .byte CMD_NUMBER_ADD_LINE                  ; [ 7]
+    .byte CMD_NUMBER_GO_BEGIN_LINE             ; [ 8]
+    .byte CMD_NUMBER_GO_END_LINE               ; [ 9]
+    .byte CMD_NUMBER_PAGE_DOWN                 ; [10]
+    .byte CMD_NUMBER_PAGE_UP                   ; [11]
+    .byte CMD_NUMBER_COMMAND_MODE              ; [12]
+    .byte CMD_NUMBER_TOGGLE_EDIT_SELECT_MODE   ; [13]
+    .byte CMD_NUMBER_COPY                      ; [14]
+    .byte CMD_NUMBER_PASTE                     ; [15]
+    .byte CMD_NUMBER_CUT                       ; [16]
+    .byte CMD_NUMBER_SELECT_ALL                ; [17]
+    .byte CMD_NUMBER_GO_TOP                    ; [18]
+    .byte CMD_NUMBER_GO_BOTTOM                 ; [19]
+    .byte CMD_NUMBER_SEARCH_DOWN               ; [20]
+    .byte CMD_NUMBER_SEARCH_UP                 ; [21]
+    .byte CMD_NUMBER_F7                        ; [22]
+    .byte CMD_NUMBER_F8                        ; [23]
     MAP_KEYBOARD_CHAR_TO_COMMAND_NUMBER_VALUES_AFTER:
 
 MAP_KEYBOARD_CHAR_TO_COMMAND_NUMBER_VALUES_SIZE = MAP_KEYBOARD_CHAR_TO_COMMAND_NUMBER_VALUES_AFTER - MAP_KEYBOARD_CHAR_TO_COMMAND_NUMBER_VALUES_FIRST
@@ -228,80 +245,80 @@ MAP_COMMAND_NAME_TO_COMMAND_NUMBER_SIZE = MAP_COMMAND_NAME_TO_COMMAND_NUMBER_KEY
 
 MAP_COMMAND_NUMBER_TO_HANDLER_LO:
     MAP_COMMAND_NUMBER_TO_HANDLER_LO_FIRST:
-    .lobytes CMD_PANIC         ; [ 0] CMD_NUMBER_NONE
-    .lobytes CMD_NOP           ; [ 1]
-    .lobytes CMD_COMMAND_MODE  ; [ 2]
-    .lobytes CMD_SELECT_MODE   ; [ 3]
-    .lobytes CMD_CURSOR_RIGHT  ; [ 4]
-    .lobytes CMD_CURSOR_LEFT   ; [ 5]
-    .lobytes CMD_CURSOR_DOWN   ; [ 6]
-    .lobytes CMD_CURSOR_UP     ; [ 7]
-    .lobytes CMD_GO_BEGIN_LINE ; [ 8]
-    .lobytes CMD_GO_END_LINE   ; [ 9]
-    .lobytes CMD_PAGE_DOWN     ; [10]
-    .lobytes CMD_PAGE_UP       ; [11]
-    .lobytes CMD_GO_TOP        ; [12]
-    .lobytes CMD_GO_BOTTOM     ; [13]
-    .lobytes CMD_SEARCH_DOWN   ; [14]
-    .lobytes CMD_SEARCH_UP     ; [15]
-    .lobytes CMD_SPLIT_LINE    ; [16]
-    .lobytes CMD_ADD_LINE      ; [17]
-    .lobytes CMD_DELETE        ; [18]
-    .lobytes CMD_INSERT        ; [19]
-    .lobytes CMD_SELECT_ALL    ; [20]
-    .lobytes CMD_COPY          ; [21]
-    .lobytes CMD_CUT           ; [22]
-    .lobytes CMD_PASTE         ; [23]
-    .lobytes CMD_GET           ; [24]
-    .lobytes CMD_PUT           ; [25]
-    .lobytes CMD_GOTO          ; [26]
-    .lobytes CMD_CLEAR         ; [27]
-    .lobytes CMD_LIST          ; [28]
-    .lobytes CMD_QUIT          ; [29]
-    .lobytes CMD_DIR           ; [30]
-    .lobytes CMD_DISK          ; [31]
-    .lobytes CMD_F7            ; [32]
-    .lobytes CMD_F8            ; [33]
+    .lobytes CMD_PANIC                     ; [ 0] CMD_NUMBER_NONE
+    .lobytes CMD_NOP                       ; [ 1]
+    .lobytes CMD_COMMAND_MODE              ; [ 2]
+    .lobytes CMD_TOGGLE_EDIT_SELECT_MODE   ; [ 3]
+    .lobytes CMD_CURSOR_RIGHT              ; [ 4]
+    .lobytes CMD_CURSOR_LEFT               ; [ 5]
+    .lobytes CMD_CURSOR_DOWN               ; [ 6]
+    .lobytes CMD_CURSOR_UP                 ; [ 7]
+    .lobytes CMD_GO_BEGIN_LINE             ; [ 8]
+    .lobytes CMD_GO_END_LINE               ; [ 9]
+    .lobytes CMD_PAGE_DOWN                 ; [10]
+    .lobytes CMD_PAGE_UP                   ; [11]
+    .lobytes CMD_GO_TOP                    ; [12]
+    .lobytes CMD_GO_BOTTOM                 ; [13]
+    .lobytes CMD_SEARCH_DOWN               ; [14]
+    .lobytes CMD_SEARCH_UP                 ; [15]
+    .lobytes CMD_SPLIT_LINE                ; [16]
+    .lobytes CMD_ADD_LINE                  ; [17]
+    .lobytes CMD_DELETE                    ; [18]
+    .lobytes CMD_INSERT                    ; [19]
+    .lobytes CMD_SELECT_ALL                ; [20]
+    .lobytes CMD_COPY                      ; [21]
+    .lobytes CMD_CUT                       ; [22]
+    .lobytes CMD_PASTE                     ; [23]
+    .lobytes CMD_GET                       ; [24]
+    .lobytes CMD_PUT                       ; [25]
+    .lobytes CMD_GOTO                      ; [26]
+    .lobytes CMD_CLEAR                     ; [27]
+    .lobytes CMD_LIST                      ; [28]
+    .lobytes CMD_QUIT                      ; [29]
+    .lobytes CMD_DIR                       ; [30]
+    .lobytes CMD_DISK                      ; [31]
+    .lobytes CMD_F7                        ; [32]
+    .lobytes CMD_F8                        ; [33]
     MAP_COMMAND_NUMBER_TO_HANDLER_LO_AFTER:
 
 MAP_COMMAND_NUMBER_TO_HANDLER_LO_SIZE = MAP_COMMAND_NUMBER_TO_HANDLER_LO_AFTER - MAP_COMMAND_NUMBER_TO_HANDLER_LO_FIRST
 
 MAP_COMMAND_NUMBER_TO_HANDLER_HI:
     MAP_COMMAND_NUMBER_TO_HANDLER_HI_FIRST:
-    .hibytes CMD_PANIC         ; [ 0] CMD_NUMBER_NONE
-    .hibytes CMD_NOP           ; [ 1]
-    .hibytes CMD_COMMAND_MODE  ; [ 2]
-    .hibytes CMD_SELECT_MODE   ; [ 3]
-    .hibytes CMD_CURSOR_RIGHT  ; [ 4]
-    .hibytes CMD_CURSOR_LEFT   ; [ 5]
-    .hibytes CMD_CURSOR_DOWN   ; [ 6]
-    .hibytes CMD_CURSOR_UP     ; [ 7]
-    .hibytes CMD_GO_BEGIN_LINE ; [ 8]
-    .hibytes CMD_GO_END_LINE   ; [ 9]
-    .hibytes CMD_PAGE_DOWN     ; [10]
-    .hibytes CMD_PAGE_UP       ; [11]
-    .hibytes CMD_GO_TOP        ; [12]
-    .hibytes CMD_GO_BOTTOM     ; [13]
-    .hibytes CMD_SEARCH_DOWN   ; [14]
-    .hibytes CMD_SEARCH_UP     ; [15]
-    .hibytes CMD_SPLIT_LINE    ; [16]
-    .hibytes CMD_ADD_LINE      ; [17]
-    .hibytes CMD_DELETE        ; [18]
-    .hibytes CMD_INSERT        ; [19]
-    .hibytes CMD_SELECT_ALL    ; [20]
-    .hibytes CMD_COPY          ; [21]
-    .hibytes CMD_CUT           ; [22]
-    .hibytes CMD_PASTE         ; [23]
-    .hibytes CMD_GET           ; [24]
-    .hibytes CMD_PUT           ; [25]
-    .hibytes CMD_GOTO          ; [26]
-    .hibytes CMD_CLEAR         ; [27]
-    .hibytes CMD_LIST          ; [28]
-    .hibytes CMD_QUIT          ; [29]
-    .hibytes CMD_DIR           ; [30]
-    .hibytes CMD_DISK          ; [31]
-    .hibytes CMD_F7            ; [32]
-    .hibytes CMD_F8            ; [33]
+    .hibytes CMD_PANIC                     ; [ 0] CMD_NUMBER_NONE
+    .hibytes CMD_NOP                       ; [ 1]
+    .hibytes CMD_COMMAND_MODE              ; [ 2]
+    .hibytes CMD_TOGGLE_EDIT_SELECT_MODE   ; [ 3]
+    .hibytes CMD_CURSOR_RIGHT              ; [ 4]
+    .hibytes CMD_CURSOR_LEFT               ; [ 5]
+    .hibytes CMD_CURSOR_DOWN               ; [ 6]
+    .hibytes CMD_CURSOR_UP                 ; [ 7]
+    .hibytes CMD_GO_BEGIN_LINE             ; [ 8]
+    .hibytes CMD_GO_END_LINE               ; [ 9]
+    .hibytes CMD_PAGE_DOWN                 ; [10]
+    .hibytes CMD_PAGE_UP                   ; [11]
+    .hibytes CMD_GO_TOP                    ; [12]
+    .hibytes CMD_GO_BOTTOM                 ; [13]
+    .hibytes CMD_SEARCH_DOWN               ; [14]
+    .hibytes CMD_SEARCH_UP                 ; [15]
+    .hibytes CMD_SPLIT_LINE                ; [16]
+    .hibytes CMD_ADD_LINE                  ; [17]
+    .hibytes CMD_DELETE                    ; [18]
+    .hibytes CMD_INSERT                    ; [19]
+    .hibytes CMD_SELECT_ALL                ; [20]
+    .hibytes CMD_COPY                      ; [21]
+    .hibytes CMD_CUT                       ; [22]
+    .hibytes CMD_PASTE                     ; [23]
+    .hibytes CMD_GET                       ; [24]
+    .hibytes CMD_PUT                       ; [25]
+    .hibytes CMD_GOTO                      ; [26]
+    .hibytes CMD_CLEAR                     ; [27]
+    .hibytes CMD_LIST                      ; [28]
+    .hibytes CMD_QUIT                      ; [29]
+    .hibytes CMD_DIR                       ; [30]
+    .hibytes CMD_DISK                      ; [31]
+    .hibytes CMD_F7                        ; [32]
+    .hibytes CMD_F8                        ; [33]
     MAP_COMMAND_NUMBER_TO_HANDLER_HI_AFTER:
 
 MAP_COMMAND_NUMBER_TO_HANDLER_HI_SIZE = MAP_COMMAND_NUMBER_TO_HANDLER_HI_AFTER - MAP_COMMAND_NUMBER_TO_HANDLER_HI_FIRST
@@ -313,33 +330,78 @@ MAP_COMMAND_NUMBER_TO_HANDLER_SIZE = MAP_COMMAND_NUMBER_TO_HANDLER_HI_SIZE
 ; Map exception code to resource string address
 ;
 
-MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_LO:
-    MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_LO_FIRST:
-    .lobytes RESOURCE_STRING_EMPTY                             ; [0] EXCEPTION_NONE
-    .lobytes RESOURCE_STRING_EXCEPTION_OUT_OF_MEMORY           ; [1] EXCEPTION_OUT_OF_MEMORY
-    .lobytes RESOURCE_STRING_EXCEPTION_NOT_ENOUGH_MEMORY       ; [2] EXCEPTION_NOT_ENOUGH_MEMORY
-    .lobytes RESOURCE_STRING_EXCEPTION_DRIVE_NOT_PRESENT       ; [3] EXCEPTION_DRIVE_NOT_PRESENT
-    .lobytes RESOURCE_STRING_EXCEPTION_NO_MORE_FREE_FILES      ; [4] EXCEPTION_NO_MORE_FREE_FILES
-    .lobytes RESOURCE_STRING_EXCEPTION_SEARCH_STRING_NOT_FOUND ; [5] EXCEPTION_SEARCH_STRING_NOT_FOUND
-    .lobytes RESOURCE_STRING_EXCEPTION_INVALID_COMMAND         ; [6] EXCEPTION_COMMAND_NOT_FOUND
-    .lobytes RESOURCE_STRING_EXCEPTION_NO_SUCH_ELEMENT         ; [7] EXCEPTION_NO_SUCH_ELEMENT
-    MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_LO_AFTER:
+MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_VALUES_LO:
+    MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_VALUES_LO_FIRST:
+    .lobytes RESOURCE_STRING_EXCEPTION_NONE                            ; [ 0] EXCEPTION_NONE
+    .lobytes RESOURCE_STRING_EXCEPTION_OUT_OF_MEMORY                   ; [ 1] EXCEPTION_OUT_OF_MEMORY
+    .lobytes RESOURCE_STRING_EXCEPTION_NOT_ENOUGH_MEMORY               ; [ 2] EXCEPTION_NOT_ENOUGH_MEMORY
+    .lobytes RESOURCE_STRING_EXCEPTION_SEARCH_STRING_NOT_FOUND         ; [ 3] EXCEPTION_SEARCH_STRING_NOT_FOUND
+    .lobytes RESOURCE_STRING_EXCEPTION_COMMAND_NOT_FOUND               ; [ 4] EXCEPTION_COMMAND_NOT_FOUND
+    .lobytes RESOURCE_STRING_EXCEPTION_NO_SUCH_ELEMENT                 ; [ 5] EXCEPTION_NO_SUCH_ELEMENT
+    .lobytes RESOURCE_STRING_EXCEPTION_NO_MORE_FREE_BUFFERS            ; [ 6] EXCEPTION_NO_MORE_FREE_BUFFERS
+    .lobytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_TOO_MANY_FILES     ; [ 7] EXCEPTION_KERNAL_ERROR_TOO_MANY_FILES
+    .lobytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_FILE_OPEN          ; [ 8] EXCEPTION_KERNAL_ERROR_FILE_OPEN
+    .lobytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_FILE_NOT_OPEN      ; [ 9] EXCEPTION_KERNAL_ERROR_FILE_NOT_OPEN
+    .lobytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_FILE_NOT_FOUND     ; [10] EXCEPTION_KERNAL_ERROR_FILE_NOT_FOUND
+    .lobytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_DEVICE_NOT_PRESENT ; [11] EXCEPTION_KERNAL_ERROR_DEVICE_NOT_PRESENT
+    .lobytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_NOT_INPUT_FILE     ; [12] EXCEPTION_KERNAL_ERROR_NOT_INPUT_FILE
+    .lobytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_NOT_OUTPUT_FILE    ; [13] EXCEPTION_KERNAL_ERROR_NOT_OUTPUT_FILE
+    .lobytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_MISSING_FILE_NAME  ; [14] EXCEPTION_KERNAL_ERROR_MISSING_FILE_NAME
+    .lobytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_BAD_DEVICE_NUMBER  ; [15] EXCEPTION_KERNAL_ERROR_BAD_DEVICE_NUMBER
+    .lobytes RESOURCE_STRING_EXCEPTION_UNKNOWN_KERNAL_ERROR            ; [16] EXCEPTION_UNKNOWN_KERNAL_ERROR
+    .lobytes RESOURCE_STRING_EXCEPTION_IO_READ_ERROR                   ; [17] EXCEPTION_IO_READ_ERROR
+    .lobytes RESOURCE_STRING_EXCEPTION_IO_WRITE_ERROR                  ; [18] EXCEPTION_IO_WRITE_ERROR
+    MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_VALUES_LO_AFTER:
 
-MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_LO_SIZE = MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_LO_AFTER - MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_LO_FIRST
+MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_VALUES_LO_SIZE = MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_VALUES_LO_AFTER - MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_VALUES_LO_FIRST
 
-MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_HI:
-    MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_HI_FIRST:
-    .hibytes RESOURCE_STRING_EXCEPTION_NONE                    ; [0] EXCEPTION_NONE
-    .hibytes RESOURCE_STRING_EXCEPTION_OUT_OF_MEMORY           ; [1] EXCEPTION_OUT_OF_MEMORY
-    .hibytes RESOURCE_STRING_EXCEPTION_NOT_ENOUGH_MEMORY       ; [2] EXCEPTION_NOT_ENOUGH_MEMORY
-    .hibytes RESOURCE_STRING_EXCEPTION_DRIVE_NOT_PRESENT       ; [3] EXCEPTION_DRIVE_NOT_PRESENT
-    .hibytes RESOURCE_STRING_EXCEPTION_NO_MORE_FREE_FILES      ; [4] EXCEPTION_NO_MORE_FREE_FILES
-    .hibytes RESOURCE_STRING_EXCEPTION_SEARCH_STRING_NOT_FOUND ; [5] EXCEPTION_SEARCH_STRING_NOT_FOUND
-    .hibytes RESOURCE_STRING_EXCEPTION_INVALID_COMMAND         ; [6] EXCEPTION_COMMAND_NOT_FOUND
-    .hibytes RESOURCE_STRING_EXCEPTION_NO_SUCH_ELEMENT         ; [7] EXCEPTION_NO_SUCH_ELEMENT
-    MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_HI_AFTER:
+MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_VALUES_HI:
+    MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_VALUES_HI_FIRST:
+    .hibytes RESOURCE_STRING_EXCEPTION_NONE                            ; [ 0] EXCEPTION_NONE
+    .hibytes RESOURCE_STRING_EXCEPTION_OUT_OF_MEMORY                   ; [ 1] EXCEPTION_OUT_OF_MEMORY
+    .hibytes RESOURCE_STRING_EXCEPTION_NOT_ENOUGH_MEMORY               ; [ 2] EXCEPTION_NOT_ENOUGH_MEMORY
+    .hibytes RESOURCE_STRING_EXCEPTION_SEARCH_STRING_NOT_FOUND         ; [ 3] EXCEPTION_SEARCH_STRING_NOT_FOUND
+    .hibytes RESOURCE_STRING_EXCEPTION_COMMAND_NOT_FOUND               ; [ 4] EXCEPTION_COMMAND_NOT_FOUND
+    .hibytes RESOURCE_STRING_EXCEPTION_NO_SUCH_ELEMENT                 ; [ 5] EXCEPTION_NO_SUCH_ELEMENT
+    .hibytes RESOURCE_STRING_EXCEPTION_NO_MORE_FREE_BUFFERS            ; [ 6] EXCEPTION_NO_MORE_FREE_BUFFERS
+    .hibytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_TOO_MANY_FILES     ; [ 7] EXCEPTION_KERNAL_ERROR_TOO_MANY_FILES
+    .hibytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_FILE_OPEN          ; [ 8] EXCEPTION_KERNAL_ERROR_FILE_OPEN
+    .hibytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_FILE_NOT_OPEN      ; [ 9] EXCEPTION_KERNAL_ERROR_FILE_NOT_OPEN
+    .hibytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_FILE_NOT_FOUND     ; [10] EXCEPTION_KERNAL_ERROR_FILE_NOT_FOUND
+    .hibytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_DEVICE_NOT_PRESENT ; [11] EXCEPTION_KERNAL_ERROR_DEVICE_NOT_PRESENT
+    .hibytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_NOT_INPUT_FILE     ; [12] EXCEPTION_KERNAL_ERROR_NOT_INPUT_FILE
+    .hibytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_NOT_OUTPUT_FILE    ; [13] EXCEPTION_KERNAL_ERROR_NOT_OUTPUT_FILE
+    .hibytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_MISSING_FILE_NAME  ; [14] EXCEPTION_KERNAL_ERROR_MISSING_FILE_NAME
+    .hibytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_BAD_DEVICE_NUMBER  ; [15] EXCEPTION_KERNAL_ERROR_BAD_DEVICE_NUMBER 
+    .hibytes RESOURCE_STRING_EXCEPTION_UNKNOWN_KERNAL_ERROR            ; [16] EXCEPTION_UNKNOWN_KERNAL_ERROR
+    .hibytes RESOURCE_STRING_EXCEPTION_IO_READ_ERROR                   ; [17] EXCEPTION_IO_READ_ERROR
+    .hibytes RESOURCE_STRING_EXCEPTION_IO_WRITE_ERROR                  ; [18] EXCEPTION_IO_WRITE_ERROR
+    MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_VALUES_HI_AFTER:
 
-MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_HI_SIZE = MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_HI_AFTER - MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_HI_FIRST
-        .assert MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_HI_SIZE = MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_LO_SIZE, error
+MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_VALUES_HI_SIZE = MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_VALUES_HI_AFTER - MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_VALUES_HI_FIRST
+        .assert MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_VALUES_HI_SIZE = MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_VALUES_LO_SIZE, error
 
-MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_SIZE = MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_LO_SIZE
+MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_VALUES_SIZE = MAP_EXCEPTION_CODE_TO_RESOURCE_STRING_VALUES_LO_SIZE
+
+MAP_KERNAL_FILE_ERROR_TO_EXCEPTION_CODE_VALUE:
+    MAP_KERNAL_FILE_ERROR_TO_EXCEPTION_CODE_VALUE_FIRST:
+    .hibytes RESOURCE_STRING_EXCEPTION_NONE                            ; [ 0] EXCEPTION_NONE                           
+    .hibytes RESOURCE_STRING_EXCEPTION_OUT_OF_MEMORY                   ; [ 1] EXCEPTION_OUT_OF_MEMORY                  
+    .hibytes RESOURCE_STRING_EXCEPTION_NOT_ENOUGH_MEMORY               ; [ 2] EXCEPTION_NOT_ENOUGH_MEMORY              
+    .hibytes RESOURCE_STRING_EXCEPTION_SEARCH_STRING_NOT_FOUND         ; [ 3] EXCEPTION_SEARCH_STRING_NOT_FOUND        
+    .hibytes RESOURCE_STRING_EXCEPTION_COMMAND_NOT_FOUND               ; [ 4] EXCEPTION_COMMAND_NOT_FOUND              
+    .hibytes RESOURCE_STRING_EXCEPTION_NO_SUCH_ELEMENT                 ; [ 5] EXCEPTION_NO_SUCH_ELEMENT                
+    .hibytes RESOURCE_STRING_EXCEPTION_NO_MORE_FREE_BUFFERS            ; [ 6] EXCEPTION_NO_MORE_FREE_BUFFERS           
+    .hibytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_TOO_MANY_FILES     ; [ 7] EXCEPTION_KERNAL_ERROR_TOO_MANY_FILES    
+    .hibytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_FILE_OPEN          ; [ 8] EXCEPTION_KERNAL_ERROR_FILE_OPEN         
+    .hibytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_FILE_NOT_OPEN      ; [ 9] EXCEPTION_KERNAL_ERROR_FILE_NOT_OPEN     
+    .hibytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_FILE_NOT_FOUND     ; [10] EXCEPTION_KERNAL_ERROR_FILE_NOT_FOUND    
+    .hibytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_DEVICE_NOT_PRESENT ; [11] EXCEPTION_KERNAL_ERROR_DEVICE_NOT_PRESENT
+    .hibytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_NOT_INPUT_FILE     ; [12] EXCEPTION_KERNAL_ERROR_NOT_INPUT_FILE    
+    .hibytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_NOT_OUTPUT_FILE    ; [13] EXCEPTION_KERNAL_ERROR_NOT_OUTPUT_FILE   
+    .hibytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_MISSING_FILE_NAME  ; [14] EXCEPTION_KERNAL_ERROR_MISSING_FILE_NAME 
+    .hibytes RESOURCE_STRING_EXCEPTION_KERNAL_ERROR_BAD_DEVICE_NUMBER  ; [15] EXCEPTION_KERNAL_ERROR_BAD_DEVICE_NUMBER 
+    .hibytes RESOURCE_STRING_EXCEPTION_UNKNOWN_KERNAL_ERROR            ; [16] EXCEPTION_UNKNOWN_KERNAL_ERROR           
+    MAP_KERNAL_FILE_ERROR_TO_EXCEPTION_CODE_VALUE_AFTER:
+
+MAP_KERNAL_FILE_ERROR_TO_EXCEPTION_CODE_VALUE_SIZE = MAP_KERNAL_FILE_ERROR_TO_EXCEPTION_CODE_VALUE_AFTER - MAP_KERNAL_FILE_ERROR_TO_EXCEPTION_CODE_VALUE_FIRST

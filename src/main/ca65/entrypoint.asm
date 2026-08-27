@@ -16,9 +16,11 @@
 ;
 ;    Contact: https://github.com/c64pectre/pedscii/ create an issue
 
-.import main
+.include "program.import.a65"
+
+.include "global.import.a65"
 
 .segment "ENTRYPOINT"
 .include "entrypoint.code.a65"
 
-.export entrypoint
+.include "entrypoint.export.a65"

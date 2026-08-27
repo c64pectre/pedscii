@@ -53,6 +53,9 @@ STATUS_LINE_CONTENT_COLUMN: .byte "   "
                             .byte " "
 STATUS_LINE_CONTENT_MODE:   .byte " "
                             .byte " "
+                            .byte "f"
+                            .byte " "
+STATUS_LINE_CONTENT_BLOCKS_FREE: .byte "   "
                             .byte PETSCII_NUL
 
 INT_TO_STRING_RESULT:
@@ -70,17 +73,17 @@ CREATE_BUFFER_IF_NOT_EXISTS:
 
 BUFFER_TABLE_NAME:
             .byte BUFFER_NAME_MAIN
-            .res BUFFER_NAME_MAX_LENGTH - .strlen(BUFFER_NAME_MAIN) , PETSCII_NUL   ; [0]
+            .res  BUFFER_NAME_MAX_LENGTH - .strlen(BUFFER_NAME_MAIN) , PETSCII_NUL   ; [0]
             .byte BUFFER_NAME_PASTE
-            .res BUFFER_NAME_MAX_LENGTH - .strlen(BUFFER_NAME_PASTE) , PETSCII_NUL  ; [1]
-            .res BUFFER_NAME_MAX_LENGTH , PETSCII_NUL                               ; [2]
-            .res BUFFER_NAME_MAX_LENGTH , PETSCII_NUL                               ; [3]
-            .res BUFFER_NAME_MAX_LENGTH , PETSCII_NUL                               ; [4]
-            .res BUFFER_NAME_MAX_LENGTH , PETSCII_NUL                               ; [5]
-            .res BUFFER_NAME_MAX_LENGTH , PETSCII_NUL                               ; [6]
-            .res BUFFER_NAME_MAX_LENGTH , PETSCII_NUL                               ; [7]
-            .res BUFFER_NAME_MAX_LENGTH , PETSCII_NUL                               ; [8]
-            .res BUFFER_NAME_MAX_LENGTH , PETSCII_NUL                               ; [9]
+            .res  BUFFER_NAME_MAX_LENGTH - .strlen(BUFFER_NAME_PASTE) , PETSCII_NUL  ; [1]
+            .res  BUFFER_NAME_MAX_LENGTH , PETSCII_NUL                               ; [2]
+            .res  BUFFER_NAME_MAX_LENGTH , PETSCII_NUL                               ; [3]
+            .res  BUFFER_NAME_MAX_LENGTH , PETSCII_NUL                               ; [4]
+            .res  BUFFER_NAME_MAX_LENGTH , PETSCII_NUL                               ; [5]
+            .res  BUFFER_NAME_MAX_LENGTH , PETSCII_NUL                               ; [6]
+            .res  BUFFER_NAME_MAX_LENGTH , PETSCII_NUL                               ; [7]
+            .res  BUFFER_NAME_MAX_LENGTH , PETSCII_NUL                               ; [8]
+            .res  BUFFER_NAME_MAX_LENGTH , PETSCII_NUL                               ; [9]
 
 L297F:      .byte 0
 

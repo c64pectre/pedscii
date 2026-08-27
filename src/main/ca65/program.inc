@@ -196,15 +196,21 @@ STATUS_COMMAND_PANEL_FIRST_LINE_START_CR := OUR_COLOR_RAM_BASE + STATUS_COMMAND_
 ;
 ; Disk
 ;
-; DISK_CMD_FA                                               ; File Address we take from ZPKERNAL_FA
-DISK_CMD_FH = $0F                                           ; File Handle for disk cxommands
+
+; On secondary addresses for disk:
+; 0     Load program
+; 1     Save program
+; 2-14  Sequential file read or write
+; 15    Command channel
+
+; DISK_CMD_FA                                               ; File Address (device) we take from ZPKERNAL_FA
+DISK_CMD_FH = $0F                                           ; File Handle for disk commands
 DISK_CMD_SA = $0F                                           ; Secondary Address (channel) for disk commands
 
-; SERIAL_DATA_FA                                            ; File Address we take from ZPKERNAL_FA
-SERIAL_DATA_FH = $01                                        ; File Handle for disk/printer data
-SERIAL_DATA_DOC_SA = $02                                    ; Secondary Address for loading and saving document
-SERIAL_DATA_DIR_SA = $00                                    ; Secondary Address for loading directory
-SERIAL_DATA_PRINT_SA = $07                                  ; Secondary Address for printing
+; DISK_DATA_FA                                            ; File Address (device) we take from ZPKERNAL_FA
+DISK_DATA_FH = $01                                        ; File Handle for disk/printer data
+DISK_DATA_DOC_SA = $02                                    ; Secondary Address for loading and saving document
+DISK_DATA_DIR_SA = $00                                    ; Secondary Address for loading directory (load as BASIC program)
 
 ;
 ; Table power of 10
@@ -267,50 +273,64 @@ CMD_KEY_CURSOR_LEFT   = PETSCII_CURSOR_LEFT   ; $9D  157  <SHIFT> + <CRSR L R>
 CMD_KEY_CUT           = PETSCII_CTRL_X        ; $BD  189  <CTRL> + <X>
 CMD_KEY_PASTE         = PETSCII_CTRL_V        ; $BE  190  <CTRL> + <V>
 
-CMD_NUMBER_NONE             =  0
-CMD_NUMBER_NOP              =  1
-CMD_NUMBER_COMMAND_MODE     =  2
-CMD_NUMBER_SELECT_MODE      =  3
-CMD_NUMBER_CURSOR_RIGHT     =  4
-CMD_NUMBER_CURSOR_LEFT      =  5
-CMD_NUMBER_CURSOR_DOWN      =  6
-CMD_NUMBER_CURSOR_UP        =  7
-CMD_NUMBER_GO_BEGIN_LINE    =  8
-CMD_NUMBER_GO_END_LINE      =  9
-CMD_NUMBER_PAGE_DOWN        = 10
-CMD_NUMBER_PAGE_UP          = 11
-CMD_NUMBER_GO_TOP           = 12
-CMD_NUMBER_GO_BOTTOM        = 13
-CMD_NUMBER_SEARCH_DOWN      = 14
-CMD_NUMBER_SEARCH_UP        = 15
-CMD_NUMBER_SPLIT_LINE       = 16
-CMD_NUMBER_ADD_LINE         = 17
-CMD_NUMBER_DELETE           = 18
-CMD_NUMBER_INSERT           = 19
-CMD_NUMBER_SELECT_ALL       = 20
-CMD_NUMBER_COPY             = 21
-CMD_NUMBER_CUT              = 22
-CMD_NUMBER_PASTE            = 23
-CMD_NUMBER_GET              = 24
-CMD_NUMBER_PUT              = 25
-CMD_NUMBER_GOTO             = 26
-CMD_NUMBER_CLEAR            = 27
-CMD_NUMBER_LIST             = 28
-CMD_NUMBER_QUIT             = 29
-CMD_NUMBER_DIR              = 30
-CMD_NUMBER_DISK             = 31
-CMD_NUMBER_F7               = 32
-CMD_NUMBER_F8               = 33
+CMD_NUMBER_NONE                    =  0
+CMD_NUMBER_NOP                     =  1
+CMD_NUMBER_COMMAND_MODE            =  2
+CMD_NUMBER_TOGGLE_EDIT_SELECT_MODE =  3
+CMD_NUMBER_CURSOR_RIGHT            =  4
+CMD_NUMBER_CURSOR_LEFT             =  5
+CMD_NUMBER_CURSOR_DOWN             =  6
+CMD_NUMBER_CURSOR_UP               =  7
+CMD_NUMBER_GO_BEGIN_LINE           =  8
+CMD_NUMBER_GO_END_LINE             =  9
+CMD_NUMBER_PAGE_DOWN               = 10
+CMD_NUMBER_PAGE_UP                 = 11
+CMD_NUMBER_GO_TOP                  = 12
+CMD_NUMBER_GO_BOTTOM               = 13
+CMD_NUMBER_SEARCH_DOWN             = 14
+CMD_NUMBER_SEARCH_UP               = 15
+CMD_NUMBER_SPLIT_LINE              = 16
+CMD_NUMBER_ADD_LINE                = 17
+CMD_NUMBER_DELETE                  = 18
+CMD_NUMBER_INSERT                  = 19
+CMD_NUMBER_SELECT_ALL              = 20
+CMD_NUMBER_COPY                    = 21
+CMD_NUMBER_CUT                     = 22
+CMD_NUMBER_PASTE                   = 23
+CMD_NUMBER_GET                     = 24
+CMD_NUMBER_PUT                     = 25
+CMD_NUMBER_GOTO                    = 26
+CMD_NUMBER_CLEAR                   = 27
+CMD_NUMBER_LIST                    = 28
+CMD_NUMBER_QUIT                    = 29
+CMD_NUMBER_DIR                     = 30
+CMD_NUMBER_DISK                    = 31
+CMD_NUMBER_F7                      = 32
+CMD_NUMBER_F8                      = 33
 
 ;
 ; Exceptions
 ;
 
-EXCEPTION_NONE                    = 0
-EXCEPTION_OUT_OF_MEMORY           = 1
-EXCEPTION_NOT_ENOUGH_MEMORY       = 2
-EXCEPTION_DRIVE_NOT_PRESENT       = 3
-EXCEPTION_NO_MORE_FREE_FILES      = 4
-EXCEPTION_SEARCH_STRING_NOT_FOUND = 5
-EXCEPTION_COMMAND_NOT_FOUND       = 6
-EXCEPTION_NO_SUCH_ELEMENT         = 7
+EXCEPTION_FIRST                           =  0
+EXCEPTION_NONE                            =  0
+EXCEPTION_OUT_OF_MEMORY                   =  1
+EXCEPTION_NOT_ENOUGH_MEMORY               =  2
+EXCEPTION_SEARCH_STRING_NOT_FOUND         =  3
+EXCEPTION_COMMAND_NOT_FOUND               =  4
+EXCEPTION_NO_SUCH_ELEMENT                 =  5
+EXCEPTION_NO_MORE_FREE_BUFFERS            =  6
+EXCEPTION_KERNAL_ERROR_TOO_MANY_FILES     =  7
+EXCEPTION_KERNAL_ERROR_FILE_OPEN          =  8
+EXCEPTION_KERNAL_ERROR_FILE_NOT_OPEN      =  9
+EXCEPTION_KERNAL_ERROR_FILE_NOT_FOUND     = 10
+EXCEPTION_KERNAL_ERROR_DEVICE_NOT_PRESENT = 11
+EXCEPTION_KERNAL_ERROR_NOT_INPUT_FILE     = 12
+EXCEPTION_KERNAL_ERROR_NOT_OUTPUT_FILE    = 13
+EXCEPTION_KERNAL_ERROR_MISSING_FILE_NAME  = 14
+EXCEPTION_KERNAL_ERROR_BAD_DEVICE_NUMBER  = 15
+EXCEPTION_UNKNOWN_KERNAL_ERROR            = 16
+EXCEPTION_IO_READ_ERROR                   = 17
+EXCEPTION_IO_WRITE_ERROR                  = 18
+EXCEPTION_LAST                            = 18
+EXCEPTION_COUNT                           = 19

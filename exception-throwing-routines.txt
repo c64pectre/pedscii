@@ -1,0 +1,199 @@
+    sei
+        lda # CPU_PORT_DATA_BASIC_RAM_IO_RAM_KERNAL_RAM_DATASETTE_DEFAULT
+        sta CPU_PORT_DATA
+
+
+        lda # CPU_PORT_DATA_BASIC_RAM_IO_AREA_KERNAL_ROM_DATASETTE_DEFAULT
+        sta CPU_PORT_DATA
+        ; A=? , X=? , Y=0
+    cli
+
+EDIT = PL
+SELECT = MI
+
+    bit G_MODE
+    if_mi_then
+        ; G_MODE = MODE_SELECT
+
+    bit G_MODE
+    if_pl_then
+        ; G_MODE = MODE_EDIT
+
+
+.proc CMD_CUT
+    sei
+        lda # CPU_PORT_DATA_BASIC_RAM_IO_RAM_KERNAL_RAM_DATASETTE_DEFAULT
+        sta CPU_PORT_DATA
+
+            jsr GUARDED_CUT
+            ; May throw V=1 , ZP_EXCEPTION
+
+        lda # CPU_PORT_DATA_BASIC_RAM_IO_AREA_KERNAL_ROM_DATASETTE_DEFAULT
+        sta CPU_PORT_DATA
+        ; A=? , X=? , Y=0
+    cli
+
+    if_vs_then
+        ; catch
+        clv
+        ; If still in select mode, then unselect.
+        bit G_MODE
+        if_mi_then
+            ; G_MODE = MODE_SELECT = -1
+            inc MODE_EDIT
+            ; G_MODE = MODE_EDIT = 0
+
+            ; Unselect
+            jsr L219D
+        else_end
+
+        jsr PRINT_EXCEPTION_ON_STATUS_LINE
+    else_end
+
+    rts
+.endproc
+
+nnmi19
+        jsr ud60        ;no .y
+        jsr stop        ;no .y
+        bne nnmi20      ;no stop key...test for rs232
+;
+; timb - where system goes on a brk instruction
+;
+timb    jsr restor      ;restore system indirects
+        jsr ioinit      ;restore i/o for basic
+        jsr cint        ;restore screen for basic
+        jmp ($a002)     ;...no, so basic warm start
+
+
+cbinv   .res 2           ;brk instr ram vector                                  ; $0316-$0317 default timb  =$FE66
+
+
+nop
+brk
+
+BREAK1:
+BREAK2:
+BREAK3:
+BREAK4:
+BREAK5:
+BREAK6:
+BREAK7:
+BREAK8:
+BREAK9:
+BREAK10:
+
+nop
+brk
+
+ZPKERNAL_CMP0
+ZP_B0
+
+
+ZPBASIC_VALTYP
+ZP_0D
+CURRENT_BUFFER_HEAD
+
+
+T4F
+CURRENT_BUFFER_B
+
+T50
+CURRENT_BUFFER_C
+
+P38
+CURRENT_BUFFER_D
+
+P39
+CURRENT_BUFFER_E
+
+ZP_B0
+CURRENT_BUFFER_INDEX
+
+
+L1C99 := $0CA1
+
+
+
+bvs _panic
+
+    _panic:
+    brk
+
+001947 .EXECUTE_COMMAND
+
+al 00246A .JSR_INDIRECT_DX
+
+al 002491 .CMD_PANIC
+al 00249A .CMD_PANIC_INFINITE_LOOP
+
+1bb6 jsr 2491 = CMD_PANIC
+
+#
+#####
+#
+
+INITIALIZE
+    L272C
+        ENSURE_AT_LEAST_ONE_FREE_BLOCK
+            !EXCEPTION_OUT_OF_MEMORY
+
+MAIN
+    PROCESS_CHAR
+        ADD_CHAR
+            L1AE4
+                ENSURE_AT_LEAST_ONE_FREE_BLOCK
+                    !EXCEPTION_OUT_OF_MEMORY
+        PROCESS_CONTROL_CHAR
+            MAP_KEYBOARD_CHAR_TO_COMMAND_NUMBER
+                !EXCEPTION_NO_SUCH_ELEMENT
+            CMD_CUT
+                L26DA
+                    ENSURE_AT_LEAST_ONE_FREE_BLOCK
+                        !EXCEPTION_OUT_OF_MEMORY
+
+            CMD_PASTE
+                ENSURE_AT_LEAST_ONE_FREE_BLOCK
+                    !EXCEPTION_OUT_OF_MEMORY
+
+            CMD_SPLIT_LINE
+                L1AE4
+                    ENSURE_AT_LEAST_ONE_FREE_BLOCK
+                        !EXCEPTION_OUT_OF_MEMORY
+            CMD_COMMAND_MODE
+                MAP_COMMAND_NAME_TO_COMMAND_NUMBER
+                    !EXCEPTION_NO_SUCH_ELEMENT
+                CMD_CLEAR
+                    L26DA
+                        ENSURE_AT_LEAST_ONE_FREE_BLOCK
+                            !EXCEPTION_OUT_OF_MEMORY
+                CMD_GET
+                    OPEN_DISK_FILE
+                        !EXCEPTION_DRIVE_NOT_PRESENT
+                    L1AE4
+                        ENSURE_AT_LEAST_ONE_FREE_BLOCK
+                            !EXCEPTION_OUT_OF_MEMORY
+                CMD_PUT
+                    OPEN_DISK_FILE
+                        !EXCEPTION_DRIVE_NOT_PRESENT
+                    !EXCEPTION_WRITE_FAIL
+
+                CMD_GOTO
+                    FIND_BUFFER_OPT_CREATE
+                        !EXCEPTION_NO_MORE_FREE_FILES
+                    L272C
+                        ENSURE_AT_LEAST_ONE_FREE_BLOCK
+                            !EXCEPTION_OUT_OF_MEMORY
+                L2D74
+                    CMD_SEARCH_DOWN
+                        DO_SEARCH
+                            L2E4D
+                                L1AE4
+                                    ENSURE_AT_LEAST_ONE_FREE_BLOCK
+                                        !EXCEPTION_OUT_OF_MEMORY
+                    CMD_SEARCH_UP
+                        DO_SEARCH
+                            L2E4D
+                                L1AE4
+                                    ENSURE_AT_LEAST_ONE_FREE_BLOCK
+                                        !EXCEPTION_OUT_OF_MEMORY
